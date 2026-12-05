@@ -316,7 +316,7 @@ details.sp{border-top:1px solid var(--bd);margin:0 8px}details.sp>summary{paddin
   <button class="di" id="dtour">إعادة الجولة التعريفية</button>
   <button class="di" id="dinst" hidden>تثبيت التطبيق على الكمبيوتر</button>
   <button class="di" id="dout">تسجيل الخروج</button>
-  <div class="mu" style="text-align:center;padding:12px">v45</div>
+  <div class="mu" style="text-align:center;padding:12px">v46</div>
 </aside>
 <div id="gate"><div class="acb"><img src="icons/icon-192.png" class="appmark" alt=""><h2 style="color:var(--gd)">حالاتي</h2><p class="mu" style="line-height:1.8">سجّل الدخول بحساب جوجل عشان تتحفظ حالاتك في حسابك وترجّعها على أي موبايل.</p><div id="gmsg" class="mu" style="margin:8px 0"></div><button class="pri" id="gsign" style="width:100%">تسجيل الدخول بجوجل</button><button id="gback" class="hide" style="width:100%;margin-top:8px">رجوع للحساب الآخر</button></div></div>
 <div id="acs"><div class="acb"><img src="icons/icon-192.png" class="appmark" alt=""><h2 style="color:var(--gd)">اختر الحساب</h2><div id="acl"></div><button class="pri" id="acn" style="width:100%;margin-top:10px">إضافة حساب</button></div></div>
@@ -355,6 +355,7 @@ let sel=[],teeth={},endoD={},fixedD={},tcur=0,sex="",spAuto=true,dent="permanent
 const TC={Operative:"#40a4d5",Fixed:"#d4b574",Endo:"#e0626f",Prosthesis:"#9b7be0",Surgery:"#e0884a",Perio:"#4fb286",Ortho:"#27c4d8",Pedo:"#e08fbc",Lab:"#d4b574"};
 const UP=[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28],LO=[48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
 const UPp=[55,54,53,52,51,61,62,63,64,65],LOp=[85,84,83,82,81,71,72,73,74,75];
+const _isP=n=>{n=+n;const q=Math.floor(n/10),u=n%10;return q>=5&&q<=8&&u>=1&&u<=5},TNs=n=>_isP(n)?"ABCDE"[+n%10-1]:String(n),TN=n=>_isP(n)?({5:"UR",6:"UL",7:"LL",8:"LR"}[Math.floor(+n/10)])+"-"+"ABCDE"[+n%10-1]:String(n);
 const DN={primary:"Primary dentition",permanent:"Permanent dentition",mixed:"Mixed dentition"};
 const dl=x=>DN[x.dent||"permanent"]||DN.permanent;
 const vis=(n,d)=>d=="mixed"||(d=="primary"?[...UPp,...LOp]:[...UP,...LO]).includes(+n);
@@ -363,14 +364,14 @@ const col=x=>TC[x]||"#999";
 function legend(t){const u=[...new Set(Object.values(t).flat())];return u.length?`<div class="lgd">${u.map(x=>`<span><span class="dt" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;background:${col(x)}"></span>${esc(x)}</span>`).join("")}</div>`:""}
 function chart(t,edit,dn,nolg){dn=dn||"permanent";const mk=n=>{const a=t[n]||[],c=a.length?col(a[0]):"",up=UP.includes(n)||UPp.includes(n);
     const sv=`<svg viewBox="0 0 24 32" style="${up?"transform:scaleY(-1)":""}"><path d="${TOOTH}"${c?` style="fill:${c};stroke:${c}"`:""}/></svg>`;
-    const dots=`<i>${a.map(x=>`<span class="d" style="background:${col(x)}"></span>`).join("")}</i>`,num=`<b>${n}</b>`;
-    return `<button type="button" class="tt${edit?"":" ro"}" data-t="${n}" aria-label="سن ${n}">${up?num+dots+sv:sv+dots+num}</button>`};
+    const dots=`<i>${a.map(x=>`<span class="d" style="background:${col(x)}"></span>`).join("")}</i>`,num=`<b>${TNs(n)}</b>`;
+    return `<button type="button" class="tt${edit?"":" ro"}" data-t="${n}" aria-label="سن ${TN(n)}">${up?num+dots+sv:sv+dots+num}</button>`};
   const row=(l,h)=>`<div class="tr2"><div class="h">${l.slice(0,h).map(mk).join("")}</div><div class="h">${l.slice(h).map(mk).join("")}</div></div>`;
   const perm=`<div class="tc">${row(UP,8)}${row(LO,8)}</div>`,pri=c=>`<div class="tc ${c}">${row(UPp,5)}${row(LOp,5)}</div>`;
   const h=dn=="primary"?pri("p1"):dn=="mixed"?`<div class="dtl">Permanent teeth</div>${perm}<div class="dtl">Primary teeth</div>${pri("p2")}`:perm;
   return h+(nolg?"":legend(Object.fromEntries(Object.entries(t).filter(([k])=>vis(k,dn)))))}
 const tkeys=t=>Object.keys(t||{}).filter(k=>(t[k]||[]).length).sort((a,b)=>a-b);
-const teethLine=c=>tkeys(c.teeth).map(k=>`${k} (${c.teeth[k].join(" + ")})`).join(" · ");
+const teethLine=c=>tkeys(c.teeth).map(k=>`${TN(k)} (${c.teeth[k].join(" + ")})`).join(" · ");
 const demo=c=>{const a=[c.sex,c.age?c.age+" سنة":""].filter(Boolean);return a.length?`<div class="mu">${esc(a.join(" · "))}</div>`:""};
 function sxChips(){$("sx").innerHTML=["ذكر","أنثى"].map(x=>`<button type="button" class="chip ${sex==x?"on":""}" data-s="${x}">${x}</button>`).join("")}
 $("sx").onclick=e=>{const x=e.target.dataset.s;if(!x)return;sex=sex==x?"":x;sxChips()};
@@ -437,10 +438,10 @@ async function render(){
   appts=A.filter(x=>x.kind=="appt").sort((a,b)=>((a.date||"9999")+" "+(a.time||"")).localeCompare((b.date||"9999")+" "+(b.time||"")));
   const q=$("q").value.trim().toLowerCase();
   const al=appts.filter(a=>(flt=="الكل"||flt=="المواعيد"||spsOf(a).includes(flt))&&(!q||(a.t+" "+(a.ph||"")+" "+(a.n||"")+" "+tkeys(a.teeth).join(" ")).toLowerCase().includes(q)));
-  $("appts").innerHTML=al.length?`<div class="sec">المواعيد القادمة (${al.length})</div>`+al.map(a=>{const od=overdue(a);return `<div class="card apc" data-aid="${a.id}"><h3>${esc(a.t)}</h3><div class="mu">${when(a)}${od?` · <span class="od">فات موعده</span>`:""}</div><div class="mu">${esc(spl(a))}${tkeys(a.teeth).length?` · الأسنان: ${tkeys(a.teeth).join(" · ")}`:""}</div></div>`}).join("")+(flt=="المواعيد"?"":`<div class="sec">الحالات</div>`):flt=="المواعيد"?`<p class="mu" style="text-align:center;margin-top:40px">لا توجد مواعيد محددة بعد. اضغط زر التقويم بالأسفل لحجز موعد.</p>`:"";
+  $("appts").innerHTML=al.length?`<div class="sec">المواعيد القادمة (${al.length})</div>`+al.map(a=>{const od=overdue(a);return `<div class="card apc" data-aid="${a.id}"><h3>${esc(a.t)}</h3><div class="mu">${when(a)}${od?` · <span class="od">فات موعده</span>`:""}</div><div class="mu">${esc(spl(a))}${tkeys(a.teeth).length?` · الأسنان: ${tkeys(a.teeth).map(TN).join(" · ")}`:""}</div></div>`}).join("")+(flt=="المواعيد"?"":`<div class="sec">الحالات</div>`):flt=="المواعيد"?`<p class="mu" style="text-align:center;margin-top:40px">لا توجد مواعيد محددة بعد. اضغط زر التقويم بالأسفل لحجز موعد.</p>`:"";
   gBanner();$("apn").textContent=appts.length;$("apn").classList.toggle("on",appts.length>0);if(!$("apw").classList.contains("hide"))renderApw();
   const l=flt=="المواعيد"?[]:cases.filter(c=>(flt=="الكل"||allSps(c).includes(flt))&&(!q||(c.t+" "+sessOf(c).map(x=>x.n).join(" ")+" "+(c.ph||"")+" "+allTeeth(c).join(" ")).toLowerCase().includes(q)));
-  $("cards").innerHTML=flt=="المواعيد"?"":l.length?l.map(c=>{const n=sessOf(c).length,tt=allTeeth(c),im=allImgs(c);return `<div class="card" data-id="${c.id}"><h3>${esc(c.t)}</h3><div class="mu">${esc(allSps(c).join(" + "))} · ${fd(lastDate(c))}${n>1?` · ${n} جلسات`:""}</div>${tt.length?`<div class="mu">الأسنان: ${tt.join(" · ")}</div>`:""}${im.length?`<div class="th">${im.map(x=>`<img src="${x}" alt="">`).join("")}</div>`:""}</div>`}).join(""):`<p class="mu" style="text-align:center;margin-top:40px">لا توجد حالات بعد. اضغط زر إضافة حالة في الشريط السفلي لإضافة أول حالة.</p>`;
+  $("cards").innerHTML=flt=="المواعيد"?"":l.length?l.map(c=>{const n=sessOf(c).length,tt=allTeeth(c),im=allImgs(c);return `<div class="card" data-id="${c.id}"><h3>${esc(c.t)}</h3><div class="mu">${esc(allSps(c).join(" + "))} · ${fd(lastDate(c))}${n>1?` · ${n} جلسات`:""}</div>${tt.length?`<div class="mu">الأسنان: ${tt.map(TN).join(" · ")}</div>`:""}${im.length?`<div class="th">${im.map(x=>`<img src="${x}" alt="">`).join("")}</div>`:""}</div>`}).join(""):`<p class="mu" style="text-align:center;margin-top:40px">لا توجد حالات بعد. اضغط زر إضافة حالة في الشريط السفلي لإضافة أول حالة.</p>`;
 }
 
 $("chips").onclick=e=>{const s=e.target.dataset.s;if(s){flt=s;render()}};
@@ -470,7 +471,7 @@ function renderApw(){const now=Date.now(),sod=new Date();sod.setHours(0,0,0,0);c
   const G={today:[],later:[],nod:[],over:[]};
   appts.forEach(a=>{const t=apptMs(a);if(t==null)G.nod.push(a);else if(overdue(a))G.over.push(a);else if(t<eod)G.today.push(a);else G.later.push(a)});
   const T=[["today","اليوم"],["later","القادمة"],["nod","بدون موعد محدد"],["over","فات موعدها"]];
-  const card=a=>`<div class="card apc" data-aid="${a.id}"><h3>${esc(a.t)}</h3><div class="mu">${when(a)}${overdue(a)?` · <span class="od">فات موعده</span>`:""}</div><div class="mu">${esc(spl(a))}${tkeys(a.teeth).length?` · الأسنان: ${tkeys(a.teeth).join(" · ")}`:""}</div></div>`;
+  const card=a=>`<div class="card apc" data-aid="${a.id}"><h3>${esc(a.t)}</h3><div class="mu">${when(a)}${overdue(a)?` · <span class="od">فات موعده</span>`:""}</div><div class="mu">${esc(spl(a))}${tkeys(a.teeth).length?` · الأسنان: ${tkeys(a.teeth).map(TN).join(" · ")}`:""}</div></div>`;
   $("apwc").innerHTML=appts.length?T.filter(x=>G[x[0]].length).map(x=>`<div class="sec">${x[1]} (${G[x[0]].length})</div>`+G[x[0]].map(card).join("")).join(""):`<p class="mu" style="text-align:center;margin-top:40px">لا توجد مواعيد محجوزة. اضغط زر حجز موعد في الشريط السفلي.</p>`}
 $("apb").onclick=()=>{renderApw();show("apw")};
 $("apwc").onclick=e=>{const el=e.target.closest("[data-aid]");if(!el)return;aBack="apw";openA(appts.find(a=>a.id==el.dataset.aid))};
@@ -510,10 +511,10 @@ $("nvH").onclick=()=>{
 $("cancel").onclick=()=>{if(editA){editA=null;apptMode=false;document.body.classList.remove("am");show("aview");return}const v=addTo||apFrom||editC;editC=null;editS=null;addTo=null;apFrom=null;apptMode=false;document.body.classList.remove("am");show(v?"view":"list")};
 function endoUI(){const el=$("endo");if(!(teeth[tcur]||[]).includes("Endo")){el.innerHTML="";return}
   const d=endoD[tcur]=endoD[tcur]||{n:0,cn:[],ac:false,cs:false,ob:false};d.cn=d.cn||[];d.n=d.n||0;
-  if(apptMode){el.innerHTML=`<div class="en"><h4>تفاصيل الـ Endo — سن ${tcur}</h4><div class="mu">الزيارة</div><div class="spc" style="margin:6px 0">${[1,2,3,4].map(n=>`<button type="button" class="chip ${d.v==n?"on":""}" data-v="${n}">${n}${["st","nd","rd","th"][n-1]} Visit</button>`).join("")}</div></div>`;return}
+  if(apptMode){el.innerHTML=`<div class="en"><h4>تفاصيل الـ Endo — سن ${TN(tcur)}</h4><div class="mu">الزيارة</div><div class="spc" style="margin:6px 0">${[1,2,3,4].map(n=>`<button type="button" class="chip ${d.v==n?"on":""}" data-v="${n}">${n}${["st","nd","rd","th"][n-1]} Visit</button>`).join("")}</div></div>`;return}
   while(d.cn.length<4)d.cn.push({nm:"",ln:"",mc:0});
   const pr=_prior(tcur),kn=pr&&pr.n,ST=[["ac","Ac"],["cs","Cl&Sh"],["ob","Ob"]].filter(([k])=>!(pr&&pr[k]));
-  el.innerHTML=`<div class="en"><h4>تفاصيل الـ Endo — سن ${tcur}</h4>`+
+  el.innerHTML=`<div class="en"><h4>تفاصيل الـ Endo — سن ${TN(tcur)}</h4>`+
     (kn?"":`<div class="mu">عدد القنوات (Canals)</div><div class="spc" style="margin:6px 0">${[1,2,3,4].map(n=>`<button type="button" class="chip ${d.n==n?"on":""}" data-n="${n}">${n}</button>`).join("")}</div>`+
     d.cn.slice(0,d.n).map((c,i)=>`<div class="cn"><b>${d.n>1?`القناة ${i+1}`:"القناة"}</b>${d.n>1?`<label style="margin:4px 0 2px">اسم القناة</label><input class="cnm" data-i="${i}" placeholder="مثال: MB" value="${esc(c.nm)}">`:""}<label style="margin:4px 0 2px">طول القناة (مم)</label><input class="cln" data-i="${i}" type="number" inputmode="decimal" step="0.5" min="0" max="40" placeholder="مثال: 19.5" value="${esc(c.ln)}"><div class="stp"><button type="button" data-m="-" data-i="${i}">−</button><span>${c.mc?"M.C "+c.mc:"M.C"}</span><button type="button" data-m="+" data-i="${i}">+</button></div></div>`).join(""))+
     `<div class="mu" style="margin-top:8px">المراحل اللي تمت</div>`+(ST.length?`<div class="spc" style="margin:6px 0">${ST.map(([k,l])=>`<button type="button" class="chip ${d[k]?"on":""}" data-k="${k}">${l}${d[k]?" ✓":""}</button>`).join("")}</div>`:`<div class="mu">كل المراحل اتعملت</div>`)+`</div>`}
@@ -526,20 +527,20 @@ $("endo").oninput=e=>{const d=endoD[tcur];if(!d)return;const i=+e.target.dataset
 const fixedOut=()=>Object.fromEntries(Object.keys(fixedD).filter(k=>(teeth[k]||[]).includes("Fixed")&&vis(k,dent)&&fixedD[k]).map(k=>[k,fixedD[k]]));
 const endoOut=()=>Object.fromEntries(Object.keys(endoD).filter(k=>(teeth[k]||[]).includes("Endo")&&vis(k,dent)&&(apptMode?endoD[k].v:(endoD[k].n||endoD[k].ac||endoD[k].cs||endoD[k].ob||endoD[k].v))).map(k=>{const d=endoD[k];return apptMode?[k,{v:d.v}]:[k,{n:d.n,cn:(d.cn||[]).slice(0,d.n),ac:d.ac,cs:d.cs,ob:d.ob,v:d.v||0}]}));
 const endoLine0=s=>Object.keys(s.endo||{}).sort((a,b)=>a-b).map(k=>{const d=s.endo[k],cn=(d.cn||[]).map((c,i)=>[c.nm||(d.n>1?"C"+(i+1):""),c.ln?c.ln+"mm":"",c.mc?"MC"+c.mc:""].filter(Boolean).join(" ")).filter(Boolean).join(" | "),st=[d.ac?"Ac":"",d.cs?"Cl&Sh":"",d.ob?"Ob":""].filter(Boolean).join(", ");
-  return `${k}: ${[d.v?d.v+["st","nd","rd","th"][d.v-1]+" Visit":"",d.n?d.n+" canal"+(d.n>1?"s":""):""].filter(Boolean).join(" — ")||"Endo"}${cn?" — "+cn:""}${st?" — "+st+" ✓":""}`});
-const fixedLine=s=>["Crown","Bridge"].map(t=>{const k=Object.keys(s.fixed||{}).filter(n=>s.fixed[n]==t).sort((a,b)=>a-b);return k.length?`${t}: ${k.join(" · ")}`:""}).filter(Boolean);
+  return `${TN(k)}: ${[d.v?d.v+["st","nd","rd","th"][d.v-1]+" Visit":"",d.n?d.n+" canal"+(d.n>1?"s":""):""].filter(Boolean).join(" — ")||"Endo"}${cn?" — "+cn:""}${st?" — "+st+" ✓":""}`});
+const fixedLine=s=>["Crown","Bridge"].map(t=>{const k=Object.keys(s.fixed||{}).filter(n=>s.fixed[n]==t).sort((a,b)=>a-b);return k.length?`${t}: ${k.map(TN).join(" · ")}`:""}).filter(Boolean);
 const endoLine=s=>endoLine0(s).concat(fixedLine(s));
 const endoHTML=s=>endoLine(s).map(l=>`<div class="mu" dir="ltr" style="text-align:right">${esc(l)}</div>`).join("");
 function fixedUI(){const el=$("fxd");if(!(teeth[tcur]||[]).includes("Fixed")){el.innerHTML="";return}
   const t=fixedD[tcur]||"",m={};Object.keys(teeth).forEach(n=>{if((teeth[n]||[]).includes("Fixed")&&(n==tcur||(fixedD[n]&&fixedD[n]==t)))m[n]=["Fixed"]});
-  el.innerHTML=`<div class="en"><h4>تفاصيل الـ Fixed — سن ${tcur}</h4><div class="mu">هتعمل إيه؟</div><div class="spc" style="margin:6px 0">${["Crown","Bridge"].map(x=>`<button type="button" class="chip ${t==x?"on":""}" data-f="${x}">${x}</button>`).join("")}</div><div class="mu">اختار الأسنان اللي هتتطبّق عليها (اضغط على السن)</div>${chart(m,true,dent,true)}</div>`}
+  el.innerHTML=`<div class="en"><h4>تفاصيل الـ Fixed — سن ${TN(tcur)}</h4><div class="mu">هتعمل إيه؟</div><div class="spc" style="margin:6px 0">${["Crown","Bridge"].map(x=>`<button type="button" class="chip ${t==x?"on":""}" data-f="${x}">${x}</button>`).join("")}</div><div class="mu">اختار الأسنان اللي هتتطبّق عليها (اضغط على السن)</div>${chart(m,true,dent,true)}</div>`}
 $("fxd").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.f){fixedD[tcur]=fixedD[tcur]==b.dataset.f?"":b.dataset.f}
   else if(b.dataset.t){const n=b.dataset.t;if(n==tcur)return;const t=fixedD[tcur];if(!t){alert("اختار Crown أو Bridge الأول");return}const a=teeth[n]||[];
     if(a.includes("Fixed")&&fixedD[n]==t){teeth[n]=a.filter(y=>y!="Fixed");if(!teeth[n].length)delete teeth[n];delete fixedD[n]}else{teeth[n]=a.includes("Fixed")?a:a.concat("Fixed");fixedD[n]=t}}
   else return;fixedUI();drawTeeth()};
 function tmChips(){$("tmo").innerHTML=SP.slice(1).map(x=>`<button type="button" class="chip ${(teeth[tcur]||[]).includes(x)?"on":""}" data-s="${x}"><span class="dt" style="background:${col(x)}"></span>${x}</button>`).join("")}
-$("tc").onclick=e=>{const b=e.target.closest(".tt");if(!b)return;tcur=+b.dataset.t;$("tmt").textContent="سن رقم "+tcur;tmChips();endoUI();fixedUI();$("tm").classList.add("on")};
+$("tc").onclick=e=>{const b=e.target.closest(".tt");if(!b)return;tcur=+b.dataset.t;$("tmt").textContent="سن رقم "+TN(tcur);tmChips();endoUI();fixedUI();$("tm").classList.add("on")};
 $("tmo").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const x=b.dataset.s,a=teeth[tcur]||[];
   if(a.includes(x)){teeth[tcur]=a.filter(y=>y!=x);if(!teeth[tcur].length)delete teeth[tcur];if(x=="Endo")delete endoD[tcur];if(x=="Fixed")delete fixedD[tcur]}
   else{teeth[tcur]=a.concat(x);if(spAuto){sel=[x];spAuto=false;spchips();slots()}else if(!sel.includes(x)){sel=SP.slice(1).filter(y=>sel.includes(y)||y==x);spchips();slots()}}
@@ -684,7 +685,7 @@ $("lbsave").onclick=async()=>{const t=$("lbt").value.trim();if(!t){alert("اكت
 $("lbcancel").onclick=()=>{const wasEdit=lbEdit;lbEdit=null;lbMod=false;if(wasEdit&&labs.find(x=>x.id==wasEdit)){openLab(labs.find(x=>x.id==wasEdit))}else{renderLab();show("lbl")}};
 const lbStat=r=>r.gt?"got":r.gv?"at":"no";
 const lbChecks=r=>`<div class="lck"><button type="button" class="chip ${r.gv?"on":""}" data-lk="gv" data-lid="${r.id}">${r.gv?"✓ ":""}تم التسليم للمعمل</button><button type="button" class="chip ${r.gt?"on":""}" data-lk="gt" data-lid="${r.id}">${r.gt?"✓ ":""}تم الاستلام</button></div>`;
-const lbLines=r=>`${r.works&&r.works.length?`<div class="mu">المطلوب: ${esc(r.works.join(" · "))}</div>`:""}${r.sent&&r.sent.length?`<div class="mu">اللي اتبعت: ${esc(r.sent.join(" · "))}</div>`:""}${tkeys(r.teeth).length?`<div class="mu">الأسنان: ${tkeys(r.teeth).join(" · ")}</div>`:""}<div class="mu">للمعمل: ${fdx(r.dDate)} · من المعمل: ${fdx(r.rDate)}</div><div class="mu">المدفوع: ${r.paid?esc(r.paid)+" جنيه":"—"}</div>`;
+const lbLines=r=>`${r.works&&r.works.length?`<div class="mu">المطلوب: ${esc(r.works.join(" · "))}</div>`:""}${r.sent&&r.sent.length?`<div class="mu">اللي اتبعت: ${esc(r.sent.join(" · "))}</div>`:""}${tkeys(r.teeth).length?`<div class="mu">الأسنان: ${tkeys(r.teeth).map(TN).join(" · ")}</div>`:""}<div class="mu">للمعمل: ${fdx(r.dDate)} · من المعمل: ${fdx(r.rDate)}</div><div class="mu">المدفوع: ${r.paid?esc(r.paid)+" جنيه":"—"}</div>`;
 function renderLab(){const F=[["الكل",()=>true],["لم يُسلَّم",r=>lbStat(r)=="no"],["عند المعمل",r=>lbStat(r)=="at"],["تم الاستلام",r=>lbStat(r)=="got"]];
   $("lbfl").innerHTML=F.map(([n])=>`<button type="button" class="chip ${n==lbFlt?"on":""}" data-v="${n}">${n}</button>`).join("");
   const f=(F.find(x=>x[0]==lbFlt)||F[0])[1],key=r=>r.gt?"2"+(r.rDate||""):"1"+(r.rDate||"9999");
@@ -943,10 +944,10 @@ function _wd(){[["d","dwd"],["lbdd","lbdw"],["lbrd","lbrw"]].forEach(([i,o])=>{c
 {const _sh=show;show=function(v){_sh(v);_wd()};const _la=lbAll;lbAll=function(){_la();_wd()}}
 // ===== نافذة "الحالات": الأقسام اللي اشتغلت عليها في كل حالة =====
 function toothPart(x,n,sp){if(sp=="Endo"&&(x.endo||{})[n]){const r=(endoLine0({endo:{[n]:x.endo[n]}})[0]||"").replace(/^[^:]*:\s*/,"").replace(/^Endo(\s—\s)?/,"");return "Endo"+(r?` (${r})`:"")}if(sp=="Fixed"&&(x.fixed||{})[n])return `Fixed (${x.fixed[n]})`;return sp}
-function toothLines(x){return tkeys(x.teeth).sort((a,b)=>a-b).map(n=>`${n} — ${(x.teeth[n]||[]).map(sp=>toothPart(x,n,sp)).join(" · ")}`)}
+function toothLines(x){return tkeys(x.teeth).sort((a,b)=>a-b).map(n=>`${TN(n)} — ${(x.teeth[n]||[]).map(sp=>toothPart(x,n,sp)).join(" · ")}`)}
 const _nk=x=>String(x.t||"").trim().toLowerCase(),_OR=["الأولى","الثانية","الثالثة","الرابعة","الخامسة"],_vl=i=>"الزيارة "+(_OR[i]||(i+1));
 const _spBlk=(V,sp)=>V.filter(x=>x.sps.includes(sp)).map((x,i)=>{const tt=tkeys(x.teeth).filter(n=>(x.teeth[n]||[]).includes(sp));
-  return `<div class="csn"><b>${_vl(i)}</b> · ${fd(x.date)}${sp=="Endo"||sp=="Fixed"?tt.sort((a,b)=>a-b).map(n=>`<div class="mu" dir="ltr" style="text-align:start">${esc(n+" — "+toothPart(x,n,sp))}</div>`).join(""):(tt.length?`<div class="mu">الأسنان: ${tt.join(" · ")}</div>`:"")}${x.n?`<div class="mu">${esc(x.n)}</div>`:""}</div>`}).join("");
+  return `<div class="csn"><b>${_vl(i)}</b> · ${fd(x.date)}${sp=="Endo"||sp=="Fixed"?tt.sort((a,b)=>a-b).map(n=>`<div class="mu" dir="ltr" style="text-align:start">${esc(TN(n)+" — "+toothPart(x,n,sp))}</div>`).join(""):(tt.length?`<div class="mu">الأسنان: ${tt.map(TN).join(" · ")}</div>`:"")}${x.n?`<div class="mu">${esc(x.n)}</div>`:""}</div>`}).join("");
 function _renderCS(){const M=new Map();cases.forEach(c=>{const k=_nk(c);if(!M.has(k))M.set(k,[]);M.get(k).push(c)});
   const G=[...M.values()].map(R=>{R.sort((a,b)=>lastDate(b).localeCompare(lastDate(a)));return{R,V:R.flatMap(sessOf).sort((a,b)=>(a.date||"").localeCompare(b.date||"")),last:lastDate(R[0])}}).sort((a,b)=>b.last.localeCompare(a.last));
   $("csc").innerHTML=G.length?G.map(({R,V})=>{const c=R[0],sp=SP.slice(1).filter(x=>V.some(v=>v.sps.includes(x)));
