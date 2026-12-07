@@ -301,7 +301,8 @@ details.ln>summary{list-style:none;cursor:pointer;display:flex;align-items:cente
 <div id="csl" class="hide"><h2 style="color:var(--gd);margin:8px 0 10px">الحالات</h2><div id="csc"></div></div>
 
 <div id="fin" class="hide">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 id="ftt" style="color:var(--gd);margin:8px 0">الصادرات</h2><button type="button" class="pri" id="fadd">+ إضافة</button></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 id="ftt" style="color:var(--gd);margin:8px 0">مصاريف العيادة</h2><button type="button" class="pri" id="fadd">+ إضافة</button></div>
+  <div id="ftabs"><button type="button" class="chip" data-t="exp">الصادرات</button><button type="button" class="chip" data-t="inc">الواردات</button><button type="button" class="chip" data-t="net">صافي الربح</button></div>
   <div id="fnc"></div>
 </div>
 
@@ -327,8 +328,7 @@ details.ln>summary{list-style:none;cursor:pointer;display:flex;align-items:cente
   <button class="di" id="dprf">ملفي الشخصي</button>
   <hr>
   <button class="di" id="dcs">الحالات</button>
-  <button class="di" id="dfin">مصاريف العيادة <span>▾</span></button>
-  <div id="dfl" class="hide"><button class="di sub" data-f="exp">الصادرات</button><button class="di sub" data-f="inc">الواردات</button><button class="di sub" data-f="net">صافي الربح</button></div>
+  <button class="di" id="dfin">مصاريف العيادة</button>
   <button class="di" id="dnc">حالة جديدة</button>
   <button class="di" id="dnp">موعد جديد</button>
   <button class="di" id="dnl">حالة جديدة للمعمل</button>
@@ -341,7 +341,7 @@ details.ln>summary{list-style:none;cursor:pointer;display:flex;align-items:cente
   <button class="di" id="dtour">إعادة الجولة التعريفية</button>
   <button class="di" id="dinst" hidden>تثبيت التطبيق على الكمبيوتر</button>
   <button class="di" id="dout">تسجيل الخروج</button>
-  <div class="mu" style="text-align:center;padding:12px">v48</div>
+  <div class="mu" style="text-align:center;padding:12px">v49</div>
 </aside>
 <div id="gate"><div class="acb"><img src="icons/icon-192.png" class="appmark" alt=""><h2 style="color:var(--gd)">حالاتي</h2><p class="mu" style="line-height:1.8">سجّل الدخول بحساب جوجل عشان تتحفظ حالاتك في حسابك وترجّعها على أي موبايل.</p><div id="gmsg" class="mu" style="margin:8px 0"></div><button class="pri" id="gsign" style="width:100%">تسجيل الدخول بجوجل</button><button id="gback" class="hide" style="width:100%;margin-top:8px">رجوع للحساب الآخر</button></div></div>
 <div id="acs"><div class="acb"><img src="icons/icon-192.png" class="appmark" alt=""><h2 style="color:var(--gd)">اختر الحساب</h2><div id="acl"></div><button class="pri" id="acn" style="width:100%;margin-top:10px">إضافة حساب</button></div></div>
@@ -1027,7 +1027,7 @@ function _net(){const D={};_fE().forEach(x=>(D[x.d]=D[x.d]||{i:0,e:0}).e+=x.v);_
   const fig=(i,e)=>`<span class="mu" style="display:block"><span>صادرات</span> <bdi>${money(e)}</bdi> · <span>واردات</span> <bdi>${money(i)}</bdi></span>`,pf=v=>`<b class="${v<0?"neg":"pos"}"><span class="mu">ربح</span> <bdi dir="ltr">${money(v)}</bdi></b>`;
   return Object.keys(Y).sort().reverse().map(y=>`<details class="cs"><summary><span><b>${y}</b></span></summary>`+Object.keys(Y[y]).sort().reverse().map(m=>{const a=Y[y][m],i=a.reduce((s,x)=>s+x.i,0),e=a.reduce((s,x)=>s+x.e,0);
     return `<details class="sp"><summary><span>${MON[+m-1]}${fig(i,e)}</span>${pf(i-e)}</summary>`+a.sort((p,q)=>q.d.localeCompare(p.d)).map(x=>`<div class="csn sr"><span>${fd(x.d)}${fig(x.i,x.e)}</span>${pf(x.i-x.e)}</div>`).join("")+`</details>`}).join("")+`</details>`).join("")}
-function finRender(){$("ftt").textContent={exp:"الصادرات",inc:"الواردات",net:"صافي الربح"}[_ft];$("fadd").classList.toggle("hide",_ft=="net");
+function finRender(){document.querySelectorAll("#ftabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==_ft));$("fadd").classList.toggle("hide",_ft=="net");
   const no=t=>`<div class="mu" style="text-align:center;margin-top:30px">${t}</div>`;let h="";
   if(_ft=="exp"){const a=_fE().sort(_fd);h=a.length?`<div class="card">`+a.map(x=>`<div class="sr"${x.e.lab?"":` data-e="${x.e.id}" style="cursor:pointer"`}><span>${fd(x.d)} · ${esc(x.e.item||"")}</span><b><bdi>${money(x.v)}</bdi> ${_cur()}</b></div>`).join("")+`</div>`:no("مفيش صادرات لسه")}
   else if(_ft=="inc"){const a=_fI().sort(_fd);h=a.length?`<div class="card">`+a.map(x=>`<div class="sr" data-e="${x.e.id}" style="cursor:pointer"><span>${fd(x.d)}</span><b><bdi>${money(x.v)}</bdi> ${_cur()}</b></div>`).join("")+`</div>`:no("مفيش واردات لسه")}
@@ -1041,8 +1041,8 @@ $("fnc").onclick=e=>{const r=e.target.closest("[data-e]");if(!r||_ft=="net")retu
 $("fns").onclick=async()=>{const out=_ft=="exp",it=$("fni").value.trim(),a=+$("fna").value,d=$("fnd").value||today();if(out&&!it){alert("اكتب جبت إيه");return}if(!(a>0)){alert("اكتب المبلغ");return}
   const old=_fId?(out?expenses:incomes).find(z=>z.id==_fId):null;await put({...(old||{}),id:_fId||Date.now(),kind:out?"exp":"inc",date:d,amt:a,...(out?{item:it}:{})});$("fnm").classList.remove("on");await render();finRender()};
 $("fnr").onclick=async()=>{if(!_fId||!confirm("حذف السطر ده؟"))return;await rm(_fId);$("fnm").classList.remove("on");await render();finRender()};
-$("dfin").onclick=()=>$("dfl").classList.toggle("hide");
-$("dfl").onclick=e=>{const t=e.target.dataset.f;if(!t||!leaveOk())return;_dc();_ft=t;render().then(()=>{finRender();show("fin")})};
+$("ftabs").onclick=e=>{const t=e.target.dataset.t;if(t){_ft=t;finRender()}};
+$("dfin").onclick=_go(async()=>{await render();_ft="exp";finRender();show("fin")});
 {const _r0=render;render=async function(){const r=await _r0.apply(this,arguments);_cfgUI();if(!$("fin").classList.contains("hide"))finRender();return r}}
 open().then(render).then(maybeTour).then(()=>{gUI();gInit()}).then(()=>{setTimeout(_silent,300);setTimeout(_rate,1500)});
 if("serviceWorker" in navigator){const _had=!!navigator.serviceWorker.controller;let _rl=false;
