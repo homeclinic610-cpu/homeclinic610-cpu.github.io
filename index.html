@@ -162,13 +162,21 @@ details.sp{border-top:1px solid var(--bd);margin:0 8px}details.sp>summary{paddin
 .csn{padding:6px 10px 10px;border-top:1px dashed var(--bd)}.csn:first-of-type{border-top:0}
 @keyframes sp{to{transform:rotate(360deg)}}#rfb.spin svg{animation:sp .8s linear infinite}#tst{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 16px;border-radius:20px;z-index:70;display:none;font-size:14px}#tst.on{display:block}
 #upd{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:80;width:auto;max-width:92%;box-shadow:0 4px 18px #0006}
+.pos{color:#1a8f4c;font-weight:700}.neg{color:#d33;font-weight:700}
+details.ln>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1px dashed var(--bd)}
+#fin{padding-bottom:104px}#ftabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+#fadd{width:auto;padding:8px 18px}.xd{border:0;background:none;color:#d33;padding:0 6px;width:auto}
+#perr{color:#d33;min-height:16px;font-size:13px}
 </style>
 </head>
 <body>
 <div id="list">
   <div class="wm" aria-hidden="true"></div>
   <div class="hd"><button id="menub" class="ic" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><img id="lg" class="hide" alt=""><h1><img class="appmark" src="icons/icon-192.png" alt="">حالاتي</h1><button id="apb" class="ic" aria-label="المواعيد المحجوزة" style="position:relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h8M8 17h5"/></svg><span id="apn" class="bdg"></span></button><button id="rfb" class="ic" aria-label="تحديث"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></button><button id="gear" class="ic" aria-label="الإعدادات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
-  <div id="set" class="card hide"><div><b>حفظ الحالات بحساب جوجل</b>
+  <div id="set" class="card hide"><div><b>نسب العيادة</b>
+    <label>نسبة العيادة من الكشف (%)</label><input id="cfe" type="number" inputmode="decimal" min="0" max="100"><div class="mu" id="cfeh"></div>
+    <label>نسبة العيادة من الإجراء (%)</label><input id="cfp" type="number" inputmode="decimal" min="0" max="100"><div class="mu" id="cfph"></div></div>
+  <div style="border-top:1px solid var(--bd);margin-top:12px;padding-top:10px"><b>حفظ الحالات بحساب جوجل</b>
     <div class="mu" id="gst" style="margin:4px 0 8px"></div>
     <button id="gin" class="pri" style="width:100%">تسجيل الدخول بجوجل</button>
     <div id="gon" class="row hide" style="margin:0"><button id="gnow" class="pri" style="flex:1">حفظ ومزامنة الآن</button><button id="gout">تسجيل الخروج</button></div></div>
@@ -193,6 +201,16 @@ details.sp{border-top:1px solid var(--bd);margin:0 8px}details.sp>summary{paddin
   <label class="pf">اسم المريض</label><input id="t" class="pf" placeholder="مثال: مصطفى أحمد">
   <div class="two pf"><div><label>العمر (بالسنوات)</label><input id="ag" type="number" inputmode="numeric" min="0" max="120" placeholder="مثال: 35"></div>
   <div><label>النوع</label><div class="spc" id="sx"></div></div></div>
+  <div id="paysec" class="card hide"><b>المدفوعات</b>
+    <div id="ppl" class="spc" style="margin:6px 0"></div>
+    <div id="pexr"><label>الكشف (أول جلسة فقط)</label><input id="pex" type="number" inputmode="decimal" min="0"></div>
+    <div id="pnewbox"><label>الإجمالي</label><input id="ptot" type="number" inputmode="decimal" min="0"><label>الخصم (اختياري)</label><input id="pdis" type="number" inputmode="decimal" min="0"></div>
+    <div id="poldbox"><div class="mu" id="pinfo"></div><div id="plog"></div></div>
+    <div id="pinp"><label id="ppdl">المدفوع</label><input id="ppd" type="number" inputmode="decimal" min="0"><button type="button" class="pri" id="pbtn" style="width:100%;margin-top:6px">دفع</button></div>
+    <div id="perr"></div>
+    <div class="sr"><span>المتبقي</span><b id="prem">0</b></div>
+    <div id="pfull" class="pos hide">تم السداد بالكامل</div>
+  </div>
   <label>التخصص (يمكنك اختيار أكثر من تخصص)</label><div class="spc" id="sps"></div>
   <label>مرحلة الأسنان (Dentition)</label><div class="spc" id="dn"></div>
   <label>الأسنان (اضغط على السن لتحديد ما تم عليه)</label>
@@ -282,6 +300,11 @@ details.sp{border-top:1px solid var(--bd);margin:0 8px}details.sp>summary{paddin
 
 <div id="csl" class="hide"><h2 style="color:var(--gd);margin:8px 0 10px">الحالات</h2><div id="csc"></div></div>
 
+<div id="fin" class="hide">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 id="ftt" style="color:var(--gd);margin:8px 0">الصادرات</h2><button type="button" class="pri" id="fadd">+ إضافة</button></div>
+  <div id="fnc"></div>
+</div>
+
 <div id="prf" class="hide">
   <h2 style="color:var(--gd);margin:8px 0 10px">ملفي الشخصي</h2>
   <div class="card"><label style="margin-top:0">حساب جوجل</label><b id="pem" dir="ltr" style="display:block;text-align:start"></b></div>
@@ -304,6 +327,8 @@ details.sp{border-top:1px solid var(--bd);margin:0 8px}details.sp>summary{paddin
   <button class="di" id="dprf">ملفي الشخصي</button>
   <hr>
   <button class="di" id="dcs">الحالات</button>
+  <button class="di" id="dfin">مصاريف العيادة <span>▾</span></button>
+  <div id="dfl" class="hide"><button class="di sub" data-f="exp">الصادرات</button><button class="di sub" data-f="inc">الواردات</button><button class="di sub" data-f="net">صافي الربح</button></div>
   <button class="di" id="dnc">حالة جديدة</button>
   <button class="di" id="dnp">موعد جديد</button>
   <button class="di" id="dnl">حالة جديدة للمعمل</button>
@@ -316,7 +341,7 @@ details.sp{border-top:1px solid var(--bd);margin:0 8px}details.sp>summary{paddin
   <button class="di" id="dtour">إعادة الجولة التعريفية</button>
   <button class="di" id="dinst" hidden>تثبيت التطبيق على الكمبيوتر</button>
   <button class="di" id="dout">تسجيل الخروج</button>
-  <div class="mu" style="text-align:center;padding:12px">v46</div>
+  <div class="mu" style="text-align:center;padding:12px">v48</div>
 </aside>
 <div id="gate"><div class="acb"><img src="icons/icon-192.png" class="appmark" alt=""><h2 style="color:var(--gd)">حالاتي</h2><p class="mu" style="line-height:1.8">سجّل الدخول بحساب جوجل عشان تتحفظ حالاتك في حسابك وترجّعها على أي موبايل.</p><div id="gmsg" class="mu" style="margin:8px 0"></div><button class="pri" id="gsign" style="width:100%">تسجيل الدخول بجوجل</button><button id="gback" class="hide" style="width:100%;margin-top:8px">رجوع للحساب الآخر</button></div></div>
 <div id="acs"><div class="acb"><img src="icons/icon-192.png" class="appmark" alt=""><h2 style="color:var(--gd)">اختر الحساب</h2><div id="acl"></div><button class="pri" id="acn" style="width:100%;margin-top:10px">إضافة حساب</button></div></div>
@@ -330,7 +355,14 @@ details.sp{border-top:1px solid var(--bd);margin:0 8px}details.sp>summary{paddin
   <textarea id="rtt" placeholder="اكتب تعليقك (اختياري)"></textarea>
   <div class="row" style="margin:8px 0 0"><button class="pri" id="rtsend" style="flex:1">إرسال</button><button id="rtlater">لاحقًا</button></div>
 </div></div>
+<div class="ov" id="exm"><div class="sheet"><b>إضافة مصروف</b><label>جبت إيه</label><input id="exi"><label>اليوم</label><input id="exd" type="date"><div id="exw" style="color:var(--gd);font-weight:700;min-height:18px"></div><label>دفعت كام</label><input id="exa" type="number" inputmode="decimal" min="0">
+  <div class="row" style="margin:10px 0 0"><button class="pri" id="exs" style="flex:1">حفظ</button><button id="exx">إلغاء</button></div></div></div>
 <div class="ov" id="bkm"><div class="sheet"><b>الموعد ده لـ…؟</b><div class="row" style="margin:10px 0 0"><button class="pri" id="bkS" style="flex:1">نفس الإجراء</button><button class="pri" id="bkN" style="flex:1">إجراء جديد</button></div><button id="bkX" style="width:100%;margin-top:8px">إلغاء</button></div></div>
+<div class="ov" id="fnm"><div class="sheet"><b id="fnt"></b>
+  <div id="fnw1"><label>جبت إيه</label><input id="fni"></div>
+  <label>التاريخ</label><input id="fnd" type="date"><div id="fndw" style="color:var(--gd);font-weight:700;min-height:18px"></div>
+  <label id="fnal">دفعت كام</label><input id="fna" type="number" inputmode="decimal" min="0">
+  <div class="row" style="margin:10px 0 0"><button class="pri" id="fns" style="flex:1">حفظ</button><button id="fnx">إلغاء</button><button id="fnr" class="hide">حذف</button></div></div></div>
 <div id="tour" data-pos="mid"><div class="tcard">
   <div class="tic" id="tic"></div><b id="ttl"></b><p id="ttx"></p><div class="tdots" id="tdots"></div>
   <div class="row" style="margin:0"><button id="tskip">تخطي</button><button id="tprev">السابق</button><button class="pri" id="tnext" style="flex:1">التالي</button></div>
@@ -428,12 +460,12 @@ function slots(){const full=false;
   $("slots").innerHTML=stagesFor(sel).map(k=>`<div class="stage" data-k="${k}"><div class="sh">${k}</div><div class="tr">${arr(imgs[k]).map((x,i)=>`<div class="tb"><img src="${x}" alt=""><i data-x="${k}" data-i="${i}">×</i></div>`).join("")}${full?"":`<label class="add"><span style="font-size:30px;line-height:1">+</span>إضافة صورة<input type="file" accept="image/*" multiple></label>`}</div></div>`).join("")}
 function phoneRow(p){if(!p)return"";const d=String(p).replace(/[^\d+]/g,""),n=d.replace(/\D/g,""),w=n.startsWith("00")?n.slice(2):n.startsWith("0")?"20"+n.slice(1):n;
   return `<div class="pv"><span dir="ltr">${esc(p)}</span><a href="tel:${esc(d)}">اتصال</a><a href="https://wa.me/${esc(w)}" target="_blank" rel="noopener">واتساب</a></div>`}
-function show(p){["list","form","view","aview","apw","lbl","lbv","lbf","prf","csl"].forEach(x=>$(x).classList.toggle("hide",x!=p));window.scrollTo(0,0)}
+function show(p){["list","form","view","aview","apw","lbl","lbv","lbf","prf","csl","fin"].forEach(x=>$(x).classList.toggle("hide",x!=p));window.scrollTo(0,0)}
 
 async function render(){
   const A=await all();const lr=A.find(x=>x.id=="logo");logo=lr?lr.d:"";$("lg").src=logo;$("lg").classList.toggle("hide",!logo);
-  labs=A.filter(x=>x.kind=="lab");if(!$("lbl").classList.contains("hide"))renderLab();
-  cases=A.filter(x=>x.id!="logo"&&x.kind!="appt"&&x.kind!="lab").sort((a,b)=>lastDate(b).localeCompare(lastDate(a)));
+  labs=A.filter(x=>x.kind=="lab");expenses=A.filter(x=>x.kind=="exp");incomes=A.filter(x=>x.kind=="inc");cfg=A.find(x=>x.id=="cfg")||{id:"cfg",exam:50,proc:35};if(!$("lbl").classList.contains("hide"))renderLab();
+  cases=A.filter(x=>x.id!="logo"&&x.id!="cfg"&&x.kind!="appt"&&x.kind!="lab"&&x.kind!="exp"&&x.kind!="inc").sort((a,b)=>lastDate(b).localeCompare(lastDate(a)));
   $("chips").innerHTML=flt=="الكل"?"":`<button class="chip on" data-s="الكل">${flt} ✕</button>`;
   appts=A.filter(x=>x.kind=="appt").sort((a,b)=>((a.date||"9999")+" "+(a.time||"")).localeCompare((b.date||"9999")+" "+(b.time||"")));
   const q=$("q").value.trim().toLowerCase();
@@ -447,15 +479,15 @@ async function render(){
 $("chips").onclick=e=>{const s=e.target.dataset.s;if(s){flt=s;render()}};
 $("q").oninput=render;
 function openView(c){cur=c;
-  $("vc").innerHTML=`<h3>${esc(c.t)}</h3>${demo(c)}${phoneRow(c.ph)}`+sessOf(c).map((x,i,A)=>`<div class="ses"><b>${A.length>1?`الجلسة ${i+1} · `:""}${fd(x.date)}</b><button type="button" class="ic" data-es="${x.id||"base"}" style="float:left;padding:2px 10px;font-size:12px;margin-inline-start:6px">${A.length>1?"✏️ تعديل الجلسة":"✏️ تعديل الحالة"}</button>${x.id?`<button type="button" class="ic" data-ds="${x.id}" style="float:left;padding:2px 10px;font-size:12px">حذف الجلسة</button>`:""}<div class="mu">${esc(spl(x))} · ${dl(x)}</div>${tkeys(x.teeth).length?chart(x.teeth,false,x.dent)+`<div class="mu" dir="ltr" style="margin-bottom:8px;text-align:right">${esc(teethLine(x))}</div>`:""}${endoHTML(x)}${grid(x)}${x.n?`<p style="white-space:pre-wrap">${esc(x.n)}</p>`:""}</div>`).join("");show("view")}
+  $("vc").innerHTML=`<h3>${esc(c.t)}</h3>${demo(c)}${phoneRow(c.ph)}${payHTML(c)}`+sessOf(c).map((x,i,A)=>`<div class="ses"><b>${A.length>1?`الجلسة ${i+1} · `:""}${fd(x.date)}</b><button type="button" class="ic" data-es="${x.id||"base"}" style="float:left;padding:2px 10px;font-size:12px;margin-inline-start:6px">${A.length>1?"✏️ تعديل الجلسة":"✏️ تعديل الحالة"}</button>${x.id?`<button type="button" class="ic" data-ds="${x.id}" style="float:left;padding:2px 10px;font-size:12px">حذف الجلسة</button>`:""}<div class="mu">${esc(spl(x))} · ${dl(x)}</div>${tkeys(x.teeth).length?chart(x.teeth,false,x.dent)+`<div class="mu" dir="ltr" style="margin-bottom:8px;text-align:right">${esc(teethLine(x))}</div>`:""}${endoHTML(x)}${grid(x)}${x.n?`<p style="white-space:pre-wrap">${esc(x.n)}</p>`:""}</div>`).join("");show("view")}
 $("cards").onclick=e=>{const el=e.target.closest(".card");if(!el)return;openView(cases.find(c=>c.id==el.dataset.id))};
 $("vc").onclick=async e=>{const es=e.target.dataset.es;if(es&&cur){startEdit(es);return}const id=e.target.dataset.ds;if(!id||!cur)return;if(!confirm("حذف هذه الجلسة نهائيًا؟"))return;
   cur.ss=(cur.ss||[]).filter(x=>x.id!=id);await put(cur);await render();openView(cases.find(c=>c.id==cur.id))};
 $("addss").onclick=()=>{if(!cur)return;editC=null;editS=null;addTo=cur.id;imgs={};teeth={};endoD={},fixedD={};spAuto=true;$("n").value="";$("d").value=new Date().toISOString().slice(0,10);
   const last=sessOf(cur).slice(-1)[0];sel=[(last.sps[0])||SP[1]];dent=last.dent||"permanent";dentChips();apptMode=false;document.body.classList.remove("am");$("dl2").textContent="التاريخ";$("save").textContent="حفظ";$("ft").textContent="جلسة جديدة — "+cur.t;
-  document.querySelectorAll(".pf").forEach(x=>x.style.display="none");drawTeeth();spchips();slots();show("form")};
+  document.querySelectorAll(".pf").forEach(x=>x.style.display="none");drawTeeth();spchips();slots();_payInit("session");show("form")};
 function startEdit(es){const c=cur;if(!c)return;const x=sessOf(c).find(z=>es=="base"?!z.id:String(z.id)==es);if(!x)return;
-  editA=null;addTo=null;apFrom=null;apptMode=false;document.body.classList.remove("am");editC=c.id;editS=es=="base"?null:x.id;
+  editA=null;addTo=null;apFrom=null;apptMode=false;document.body.classList.remove("am");editC=c.id;_payInit("none");editS=es=="base"?null:x.id;
   document.querySelectorAll(".pf").forEach(e=>e.style.display="");
   $("t").value=c.t||"";$("ph").value=c.ph||"";$("ag").value=c.age||"";sex=c.sex||"";sxChips();
   sel=x.sps.slice();dent=x.dent||"permanent";dentChips();teeth=JSON.parse(JSON.stringify(x.teeth||{}));endoD=JSON.parse(JSON.stringify(x.endo||{}));fixedD=Object.assign({},x.fixed);
@@ -476,7 +508,7 @@ function renderApw(){const now=Date.now(),sod=new Date();sod.setHours(0,0,0,0);c
 $("apb").onclick=()=>{renderApw();show("apw")};
 $("apwc").onclick=e=>{const el=e.target.closest("[data-aid]");if(!el)return;aBack="apw";openA(appts.find(a=>a.id==el.dataset.aid))};
 $("aback").onclick=()=>{if(aBack=="apw"){renderApw();show("apw")}else show("list")};
-$("aedit").onclick=()=>{const a=curA;if(!a)return;editC=null;editS=null;addTo=null;apFrom=null;editA=a.id;apptMode=true;document.body.classList.add("am");
+$("aedit").onclick=()=>{const a=curA;if(!a)return;editC=null;editS=null;addTo=null;apFrom=null;editA=a.id;_payInit("none");apptMode=true;document.body.classList.add("am");
   document.querySelectorAll(".pf").forEach(x=>x.style.display="");
   $("t").value=a.t||"";$("ph").value=a.ph||"";$("ag").value=a.age||"";sex=a.sex||"";sxChips();
   sel=spsOf(a).slice();dent=a.dent||"permanent";dentChips();teeth=JSON.parse(JSON.stringify(a.teeth||{}));endoD=JSON.parse(JSON.stringify(a.endo||{}));fixedD=Object.assign({},a.fixed);
@@ -490,7 +522,7 @@ $("adone").onclick=async()=>{const a=curA;if(!a)return;const k=x=>String(x.t||""
   else{tid=Date.now()+1;await put({id:tid,t:a.t,sp:a.sps[0],sps:a.sps,dent:a.dent,teeth:a.teeth,endo:a.endo||{},fixed:a.fixed||{},date:a.date||new Date().toISOString().slice(0,10),ph:a.ph,age:a.age,sex:a.sex,n:a.n,im:a.im})}
   await rm(a.id);curA=null;await render();openView(cases.find(c=>c.id==tid))};
 $("del").onclick=async()=>{if(cur&&confirm("حذف الحالة نهائيًا؟")){await rm(cur.id);await render();show("list")}};
-function startForm(appt){editC=null;editS=null;editA=null;apFrom=null;apptMode=!!appt;document.body.classList.toggle("am",apptMode);dent="permanent";dentChips();addTo=null;
+function startForm(appt){_payInit(appt?"none":"new");editC=null;editS=null;editA=null;apFrom=null;apptMode=!!appt;document.body.classList.toggle("am",apptMode);dent="permanent";dentChips();addTo=null;
   $("ft").textContent=appt?"حجز موعد":"حالة جديدة";$("dl2").textContent=appt?"تاريخ الموعد (اختياري)":"التاريخ";$("save").textContent=appt?"حفظ الموعد":"حفظ";
   document.querySelectorAll(".pf").forEach(x=>x.style.display="");imgs={};$("t").value="";$("ph").value="";$("n").value="";$("ti").value="";
   $("d").value=appt?"":new Date().toISOString().slice(0,10);$("ag").value="";sex="";spAuto=true;sxChips();teeth={};endoD={},fixedD={};drawTeeth();sel=[SP.includes(flt)&&flt!="الكل"?flt:SP[1]];spchips();slots();show("form")}
@@ -571,11 +603,12 @@ $("save").onclick=async()=>{
   if(apptMode){if(!$("t").value.trim()){alert("اكتب اسم المريض");return}
     const _o=editA?appts.find(z=>z.id==editA):null;await put({..._o,id:editA||Date.now(),kind:"appt",t:$("t").value.trim(),sp:sel[0],sps:sel.slice(),dent:dent,teeth:Object.fromEntries(tkeys(teeth).filter(k=>vis(k,dent)).map(k=>[k,teeth[k]])),endo:endoOut(),fixed:fixedOut(),date:$("d").value,time:$("ti").value,ph:$("ph").value.trim(),age:$("ag").value.trim(),sex:sex,n:$("n").value,im:Object.fromEntries(stagesFor(sel).filter(k=>arr(imgs[k]).length).map(k=>[k,imgs[k]]))});
     if(apFrom){apFrom=null;flt="المواعيد";$("q").value=""}apptMode=false;document.body.classList.remove("am");await render();if(editA){const id=editA;editA=null;const a=appts.find(z=>z.id==id);if(a){openA(a);return}}show("list");return}
+  {const er=_payCheck();if(er){alert(er);return}}
   if(addTo){const c=cases.find(x=>x.id==addTo);if(!c){addTo=null;show("list");return}
     c.ss=(c.ss||[]).concat({id:Date.now(),date:$("d").value,sps:sel.slice(),dent:dent,teeth:Object.fromEntries(tkeys(teeth).filter(k=>vis(k,dent)).map(k=>[k,teeth[k]])),endo:endoOut(),fixed:fixedOut(),n:$("n").value,im:Object.fromEntries(stagesFor(sel).filter(k=>arr(imgs[k]).length).map(k=>[k,imgs[k]]))});
-    await put(c);addTo=null;await render();openView(cases.find(x=>x.id==c.id));return}
+    _paySession(c);await put(c);addTo=null;await render();openView(cases.find(x=>x.id==c.id));return}
   if(!$("t").value.trim()){alert("اكتب اسم المريض");return}
-  await put({id:Date.now(),t:$("t").value.trim(),sp:sel[0],sps:sel.slice(),dent:dent,teeth:Object.fromEntries(tkeys(teeth).filter(k=>vis(k,dent)).map(k=>[k,teeth[k]])),endo:endoOut(),fixed:fixedOut(),date:$("d").value,ph:$("ph").value.trim(),age:$("ag").value.trim(),sex:sex,n:$("n").value,im:Object.fromEntries(stagesFor(sel).filter(k=>arr(imgs[k]).length).map(k=>[k,imgs[k]]))});
+  await put({..._payNew(),id:Date.now(),t:$("t").value.trim(),sp:sel[0],sps:sel.slice(),dent:dent,teeth:Object.fromEntries(tkeys(teeth).filter(k=>vis(k,dent)).map(k=>[k,teeth[k]])),endo:endoOut(),fixed:fixedOut(),date:$("d").value,ph:$("ph").value.trim(),age:$("ag").value.trim(),sex:sex,n:$("n").value,im:Object.fromEntries(stagesFor(sel).filter(k=>arr(imgs[k]).length).map(k=>[k,imgs[k]]))});
   await render();show("list")};
 
 $("sfb").onclick=()=>{_dc();$("fbm").classList.add("on")};
@@ -653,7 +686,7 @@ $("dtour").onclick=()=>{_dc();$("set").classList.add("hide");tourStart(TS.upd)};
 // ================= المعمل =================
 const LW=["Partial upper","Partial lower","Complete","Over denture","Bridge PFM","Bridge Zircon","Crown PFM","Crown Zircon","Space maintainer"];
 const LS=["Primary U&L","Primary U","Primary L","Secondary U&L","Secondary U","Secondary L"];
-let labs=[],lbEdit=null,lbCur=null,lbWk=[],lbSn=[],lbSex="",lbDent="permanent",lbTeeth={},lbGv=false,lbGt=false,lbFlt="الكل",lbMod=false;
+let expenses=[],incomes=[],cfg={id:"cfg",exam:50,proc:35},labs=[],lbEdit=null,lbCur=null,lbWk=[],lbSn=[],lbSex="",lbDent="permanent",lbTeeth={},lbGv=false,lbGt=false,lbFlt="الكل",lbMod=false;
 const today=()=>new Date().toISOString().slice(0,10);
 const fdx=d=>d?fd(d):"—";
 const lbChips=(id,L,A)=>{$(id).innerHTML=L.map(x=>`<button type="button" class="chip ${A.includes(x)?"on":""}" data-v="${esc(x)}">${esc(x)}</button>`).join("")};
@@ -679,8 +712,9 @@ $("lbq").onclick=e=>{const v=e.target.dataset.v;if(!v)return;if(v=="c")lbTeeth={
 $("lbtc").onclick=e=>{const b=e.target.closest(".tt");if(!b)return;const n=b.dataset.t;if(lbTeeth[n])delete lbTeeth[n];else lbTeeth[n]=["Lab"];lbDraw()};
 $("lbf").addEventListener("input",()=>{lbMod=true});$("lbf").addEventListener("click",()=>{lbMod=true});
 $("lbsave").onclick=async()=>{const t=$("lbt").value.trim();if(!t){alert("اكتب اسم المريض");return}
-  const old=lbEdit?labs.find(x=>x.id==lbEdit):null;
-  await put({...(old||{}),id:lbEdit||Date.now(),kind:"lab",t,age:$("lbag").value.trim(),sex:lbSex,ph:$("lbph").value.trim(),dent:lbDent,teeth:Object.fromEntries(Object.keys(lbTeeth).filter(k=>vis(k,lbDent)).map(k=>[k,lbTeeth[k]])),works:lbWk.slice(),sent:lbSn.slice(),dDate:$("lbdd").value,rDate:$("lbrd").value,paid:$("lbpd").value.trim(),gv:lbGv,gt:lbGt,n:$("lbnt").value});
+  const old=lbEdit?labs.find(x=>x.id==lbEdit):null,_np=+$("lbpd").value||0,_op=+(old&&old.paid)||0,_lid=lbEdit||Date.now();
+  await put({...(old||{}),id:_lid,kind:"lab",t,age:$("lbag").value.trim(),sex:lbSex,ph:$("lbph").value.trim(),dent:lbDent,teeth:Object.fromEntries(Object.keys(lbTeeth).filter(k=>vis(k,lbDent)).map(k=>[k,lbTeeth[k]])),works:lbWk.slice(),sent:lbSn.slice(),dDate:$("lbdd").value,rDate:$("lbrd").value,paid:$("lbpd").value.trim(),gv:lbGv,gt:lbGt,n:$("lbnt").value});
+  if(_np!==_op)await put({id:Date.now()+7,kind:"exp",lab:_lid,date:today(),item:"معمل — "+t,amt:_np-_op});
   lbEdit=null;lbMod=false;await render();renderLab();show("lbl")};
 $("lbcancel").onclick=()=>{const wasEdit=lbEdit;lbEdit=null;lbMod=false;if(wasEdit&&labs.find(x=>x.id==wasEdit)){openLab(labs.find(x=>x.id==wasEdit))}else{renderLab();show("lbl")}};
 const lbStat=r=>r.gt?"got":r.gv?"at":"no";
@@ -867,7 +901,7 @@ function maybeTour(){let seen="";try{seen=localStorage.getItem("tour")}catch(e){
 
 // ================= القائمة الجانبية / الحسابات / اللغة / الوضع الداكن =================
 var _ch=_ls("acc_out")=="1";
-const _EN={"الزيارة الأولى":"1st visit","الزيارة الثانية":"2nd visit","الزيارة الثالثة":"3rd visit","الزيارة الرابعة":"4th visit","الزيارة الخامسة":"5th visit","كل المراحل اتعملت":"All stages are done","الموعد ده لـ…؟":"This appointment is for…","نفس الإجراء":"Same procedure","إجراء جديد":"New procedure","الزيارة":"Visit","فيه تحديث جديد — اضغط لتحديث التطبيق":"New update — tap to update the app","تحديث":"Refresh","فتح الحالة كاملة":"Open full case","لا توجد حالات بعد":"No cases yet","الأحد":"Sunday","الاثنين":"Monday","الثلاثاء":"Tuesday","الأربعاء":"Wednesday","الخميس":"Thursday","الجمعة":"Friday","السبت":"Saturday","اسمك (اختياري)":"Your name (optional)","رأيك في حالاتي يهمنا":"Your opinion about Halati matters","قيّم تجربتك مع التطبيق":"Rate your experience with the app","اكتب تعليقك (اختياري)":"Write your comment (optional)","إرسال":"Send","لاحقًا":"Later","اختار عدد النجوم الأول":"Choose the number of stars first","سيء":"Poor","مش كويس":"Not good","عادي":"OK","كويس":"Good","ممتاز":"Excellent","✏️ تعديل الموعد":"✏️ Edit appointment","تعديل الموعد":"Edit appointment","اختار الأسنان اللي هتتطبّق عليها (اضغط على السن)":"Choose the teeth to apply to (tap a tooth)","تثبيت التطبيق على الكمبيوتر":"Install app on computer","هتعمل إيه؟":"What will you do?","طبّق على أسنان تانية (اختيار أكتر من سن)":"Apply to other teeth (select several)","اختار Crown أو Bridge الأول":"Choose Crown or Bridge first","✏️ تعديل الحالة":"✏️ Edit case","✏️ تعديل الجلسة":"✏️ Edit session","تعديل الحالة":"Edit case","حفظ التعديل":"Save changes","حساب جوجل":"Google account","حساب جديد":"New account","سجّل الدخول بحساب جوجل عشان تتحفظ حالاتك في حسابك وترجّعها على أي موبايل.":"Sign in with your Google account to save your cases and restore them on any phone.","رجوع للحساب الآخر":"Back to the other account","الحساب ده مضاف بالفعل":"This account is already added","القائمة":"Menu","المواعيد المحجوزة":"Booked appointments","الإعدادات":"Settings","حسابي":"My account","إضافة حساب":"Add account","إضافة":"Add","اسم الحساب":"Account name","اختر الحساب":"Choose account","ملفي الشخصي":"My profile","حفظ الاسم":"Save name","اللوجو":"Logo","لوجو خاص بك (اختياري)":"Your own logo (optional)","يظهر في التطبيق وفي ملف الـ PDF.":"Shown in the app and in the PDF file.","اختر لوجو":"Choose logo","حذف اللوجو":"Remove logo","إجمالي الحالات":"Total cases","إجمالي الجلسات":"Total sessions","حالات المعمل":"Lab cases","إجمالي الصور":"Total photos","عدد الحالات في كل قسم":"Cases per section","حالة جديدة":"New case","موعد جديد":"New appointment","حالة جديدة للمعمل":"New lab case","الأقسام":"Sections","اللغة":"Language","الوضع الداكن":"Dark mode","شكاوي واقتراحات":"Complaints & suggestions","إعادة الجولة التعريفية":"Replay intro tour","تسجيل الخروج":"Log out","الحد الأقصى ٣ حسابات":"Maximum 3 accounts","اكتب اسم الحساب":"Enter the account name","تم الحفظ":"Saved","تسجيل الخروج من هذا الحساب؟ بياناتك هتفضل محفوظة على الجهاز.":"Log out of this account? Your data stays saved on this device.","الكل":"All","المواعيد":"Appointments","الحالات":"Cases","ابحث في الحالات...":"Search cases...","لا توجد حالات بعد. اضغط زر إضافة حالة في الشريط السفلي لإضافة أول حالة.":"No cases yet. Tap the add button in the bottom bar to add your first case.","حفظ الحالات بحساب جوجل":"Save cases with Google account","تسجيل الدخول بجوجل":"Sign in with Google","حفظ ومزامنة الآن":"Save & sync now","سياسة الخصوصية":"Privacy policy","اسم المريض":"Patient name","مثال: مصطفى أحمد":"e.g. Mustafa Ahmed","العمر (بالسنوات)":"Age (years)","النوع":"Gender","ذكر":"Male","أنثى":"Female","التخصص (يمكنك اختيار أكثر من تخصص)":"Specialty (you can pick more than one)","مرحلة الأسنان (Dentition)":"Dentition stage","الأسنان (اضغط على السن لتحديد ما تم عليه)":"Teeth (tap a tooth to mark what was done)","التاريخ":"Date","الساعة (اختيارية)":"Time (optional)","رقم هاتف المريض (اختياري)":"Patient phone (optional)","التفاصيل (التشخيص، خطوات العلاج، الخامات...)":"Details (diagnosis, treatment steps, materials...)","حفظ":"Save","إلغاء":"Cancel","إضافة صورة":"Add photo","حجز موعد":"Book appointment","تاريخ الموعد (اختياري)":"Appointment date (optional)","حفظ الموعد":"Save appointment","← رجوع":"← Back","📄 حفظ PDF / طباعة":"📄 Save PDF / Print","حذف":"Delete","＋ إضافة جلسة جديدة لهذه الحالة":"+ Add a new session to this case","حجز موعد لهذه الحالة":"Book an appointment for this case","تحويل الحالة لملف PowerPoint":"Export case to PowerPoint","حفظ صور الحالة على الموبايل":"Save case photos to phone","ملخص الحالة":"Case summary","إغلاق":"Close","حذف الجلسة":"Delete session","حذف الموعد":"Delete appointment","✓ تم الموعد — حوّله لحالة / جلسة":"✓ Done — convert to case / session","اليوم":"Today","القادمة":"Upcoming","بدون موعد محدد":"No set time","فات موعدها":"Overdue","فات موعده":"Overdue","المعمل":"Lab","＋ إضافة حالة للمعمل":"+ Add lab case","حالة معمل جديدة":"New lab case","لم يُسلَّم":"Not delivered","عند المعمل":"At the lab","تم الاستلام":"Received","تم التسليم للمعمل":"Delivered to lab","تم الاستلام من المعمل":"Received from lab","تعديل":"Edit","عايز المعمل يعمل إيه (يمكن أكثر من اختيار)":"What the lab should make (multiple allowed)","وديت إيه للمعمل (يمكن أكثر من اختيار)":"What you sent to the lab (multiple allowed)","الأسنان (اضغط على أكتر من سن لتحديدهم)":"Teeth (tap several)","تحديد كل الفك العلوي":"Select whole upper jaw","تحديد كل الفك السفلي":"Select whole lower jaw","مسح التحديد":"Clear selection","تاريخ التسليم للمعمل":"Delivery date to lab","تاريخ الاستلام من المعمل":"Receive date from lab","المدفوع للمعمل (جنيه)":"Paid to lab (EGP)","حالة الشغل":"Work status","ملاحظات":"Notes","اختر ما تم عمله على هذا السن (يمكن أكثر من اختيار)":"Choose what was done on this tooth (multiple allowed)","تم":"Done","مسح العلامة":"Clear mark","تُرسل إلينا عبر واتساب فقط.":"Sent to us via WhatsApp only.","اقتراح":"Suggestion","شكوى":"Complaint","إرسال عبر واتساب":"Send via WhatsApp","اكتب رسالتك هنا... (بدون أي بيانات مرضى)":"Write your message here... (no patient data)","اكتب اسم المريض":"Enter the patient name","تخطي":"Skip","السابق":"Previous","التالي":"Next","ابدأ الاستخدام":"Get started"};
+const _EN={"مصاريف العيادة":"Clinic expenses","الصادرات":"Expenses","الواردات":"Income","صافي الربح":"Net profit","+ إضافة":"+ Add","إضافة صادر":"Add expense","إضافة وارد":"Add income","تعديل صادر":"Edit expense","تعديل وارد":"Edit income","قبضت كام":"Amount received","جبت إيه":"What did you buy","دفعت كام":"Amount paid","صادرات":"Expenses","واردات":"Income","ربح":"Profit","جنيه":"EGP","مفيش صادرات لسه":"No expenses yet","مفيش واردات لسه":"No income yet","مفيش بيانات لسه":"No data yet","التاريخ":"Date","المدفوعات":"Payments","الكشف (أول جلسة فقط)":"Exam fee (first session only)","الإجمالي":"Total","الخصم (اختياري)":"Discount (optional)","المدفوع":"Paid","المتبقي":"Remaining","دفع":"Pay","دفع كام في الجلسة دي":"Paid in this session","تم السداد بالكامل":"Fully paid","مصاريف العيادة":"Clinic expenses","الصادرات":"Expenses","الواردات":"Income","صافي الربح":"Net profit","نسب العيادة":"Clinic shares","نسبة العيادة من الكشف (%)":"Clinic share of exam fee (%)","نسبة العيادة من الإجراء (%)":"Clinic share of procedure (%)","إضافة مصروف":"Add expense","جبت إيه":"What did you buy","دفعت كام":"Amount paid","بحث باسم المريض":"Search patient name","المبلغ أكبر من المتبقي":"Amount is more than the remaining","اكتب الإجمالي الأول":"Enter the total first","الخصم أكبر من الإجمالي":"Discount is more than the total","مفيش صادرات لسه":"No expenses yet","مفيش واردات لسه":"No income yet","مفيش بيانات لسه":"No data yet","اكتب جبت إيه":"Enter what you bought","اكتب المبلغ":"Enter the amount","حذف المصروف ده؟":"Delete this expense?","يناير":"January","فبراير":"February","مارس":"March","أبريل":"April","مايو":"May","يونيو":"June","يوليو":"July","أغسطس":"August","سبتمبر":"September","أكتوبر":"October","نوفمبر":"November","ديسمبر":"December","الزيارة الأولى":"1st visit","الزيارة الثانية":"2nd visit","الزيارة الثالثة":"3rd visit","الزيارة الرابعة":"4th visit","الزيارة الخامسة":"5th visit","كل المراحل اتعملت":"All stages are done","الموعد ده لـ…؟":"This appointment is for…","نفس الإجراء":"Same procedure","إجراء جديد":"New procedure","الزيارة":"Visit","فيه تحديث جديد — اضغط لتحديث التطبيق":"New update — tap to update the app","تحديث":"Refresh","فتح الحالة كاملة":"Open full case","لا توجد حالات بعد":"No cases yet","الأحد":"Sunday","الاثنين":"Monday","الثلاثاء":"Tuesday","الأربعاء":"Wednesday","الخميس":"Thursday","الجمعة":"Friday","السبت":"Saturday","اسمك (اختياري)":"Your name (optional)","رأيك في حالاتي يهمنا":"Your opinion about Halati matters","قيّم تجربتك مع التطبيق":"Rate your experience with the app","اكتب تعليقك (اختياري)":"Write your comment (optional)","إرسال":"Send","لاحقًا":"Later","اختار عدد النجوم الأول":"Choose the number of stars first","سيء":"Poor","مش كويس":"Not good","عادي":"OK","كويس":"Good","ممتاز":"Excellent","✏️ تعديل الموعد":"✏️ Edit appointment","تعديل الموعد":"Edit appointment","اختار الأسنان اللي هتتطبّق عليها (اضغط على السن)":"Choose the teeth to apply to (tap a tooth)","تثبيت التطبيق على الكمبيوتر":"Install app on computer","هتعمل إيه؟":"What will you do?","طبّق على أسنان تانية (اختيار أكتر من سن)":"Apply to other teeth (select several)","اختار Crown أو Bridge الأول":"Choose Crown or Bridge first","✏️ تعديل الحالة":"✏️ Edit case","✏️ تعديل الجلسة":"✏️ Edit session","تعديل الحالة":"Edit case","حفظ التعديل":"Save changes","حساب جوجل":"Google account","حساب جديد":"New account","سجّل الدخول بحساب جوجل عشان تتحفظ حالاتك في حسابك وترجّعها على أي موبايل.":"Sign in with your Google account to save your cases and restore them on any phone.","رجوع للحساب الآخر":"Back to the other account","الحساب ده مضاف بالفعل":"This account is already added","القائمة":"Menu","المواعيد المحجوزة":"Booked appointments","الإعدادات":"Settings","حسابي":"My account","إضافة حساب":"Add account","إضافة":"Add","اسم الحساب":"Account name","اختر الحساب":"Choose account","ملفي الشخصي":"My profile","حفظ الاسم":"Save name","اللوجو":"Logo","لوجو خاص بك (اختياري)":"Your own logo (optional)","يظهر في التطبيق وفي ملف الـ PDF.":"Shown in the app and in the PDF file.","اختر لوجو":"Choose logo","حذف اللوجو":"Remove logo","إجمالي الحالات":"Total cases","إجمالي الجلسات":"Total sessions","حالات المعمل":"Lab cases","إجمالي الصور":"Total photos","عدد الحالات في كل قسم":"Cases per section","حالة جديدة":"New case","موعد جديد":"New appointment","حالة جديدة للمعمل":"New lab case","الأقسام":"Sections","اللغة":"Language","الوضع الداكن":"Dark mode","شكاوي واقتراحات":"Complaints & suggestions","إعادة الجولة التعريفية":"Replay intro tour","تسجيل الخروج":"Log out","الحد الأقصى ٣ حسابات":"Maximum 3 accounts","اكتب اسم الحساب":"Enter the account name","تم الحفظ":"Saved","تسجيل الخروج من هذا الحساب؟ بياناتك هتفضل محفوظة على الجهاز.":"Log out of this account? Your data stays saved on this device.","الكل":"All","المواعيد":"Appointments","الحالات":"Cases","ابحث في الحالات...":"Search cases...","لا توجد حالات بعد. اضغط زر إضافة حالة في الشريط السفلي لإضافة أول حالة.":"No cases yet. Tap the add button in the bottom bar to add your first case.","حفظ الحالات بحساب جوجل":"Save cases with Google account","تسجيل الدخول بجوجل":"Sign in with Google","حفظ ومزامنة الآن":"Save & sync now","سياسة الخصوصية":"Privacy policy","اسم المريض":"Patient name","مثال: مصطفى أحمد":"e.g. Mustafa Ahmed","العمر (بالسنوات)":"Age (years)","النوع":"Gender","ذكر":"Male","أنثى":"Female","التخصص (يمكنك اختيار أكثر من تخصص)":"Specialty (you can pick more than one)","مرحلة الأسنان (Dentition)":"Dentition stage","الأسنان (اضغط على السن لتحديد ما تم عليه)":"Teeth (tap a tooth to mark what was done)","التاريخ":"Date","الساعة (اختيارية)":"Time (optional)","رقم هاتف المريض (اختياري)":"Patient phone (optional)","التفاصيل (التشخيص، خطوات العلاج، الخامات...)":"Details (diagnosis, treatment steps, materials...)","حفظ":"Save","إلغاء":"Cancel","إضافة صورة":"Add photo","حجز موعد":"Book appointment","تاريخ الموعد (اختياري)":"Appointment date (optional)","حفظ الموعد":"Save appointment","← رجوع":"← Back","📄 حفظ PDF / طباعة":"📄 Save PDF / Print","حذف":"Delete","＋ إضافة جلسة جديدة لهذه الحالة":"+ Add a new session to this case","حجز موعد لهذه الحالة":"Book an appointment for this case","تحويل الحالة لملف PowerPoint":"Export case to PowerPoint","حفظ صور الحالة على الموبايل":"Save case photos to phone","ملخص الحالة":"Case summary","إغلاق":"Close","حذف الجلسة":"Delete session","حذف الموعد":"Delete appointment","✓ تم الموعد — حوّله لحالة / جلسة":"✓ Done — convert to case / session","اليوم":"Today","القادمة":"Upcoming","بدون موعد محدد":"No set time","فات موعدها":"Overdue","فات موعده":"Overdue","المعمل":"Lab","＋ إضافة حالة للمعمل":"+ Add lab case","حالة معمل جديدة":"New lab case","لم يُسلَّم":"Not delivered","عند المعمل":"At the lab","تم الاستلام":"Received","تم التسليم للمعمل":"Delivered to lab","تم الاستلام من المعمل":"Received from lab","تعديل":"Edit","عايز المعمل يعمل إيه (يمكن أكثر من اختيار)":"What the lab should make (multiple allowed)","وديت إيه للمعمل (يمكن أكثر من اختيار)":"What you sent to the lab (multiple allowed)","الأسنان (اضغط على أكتر من سن لتحديدهم)":"Teeth (tap several)","تحديد كل الفك العلوي":"Select whole upper jaw","تحديد كل الفك السفلي":"Select whole lower jaw","مسح التحديد":"Clear selection","تاريخ التسليم للمعمل":"Delivery date to lab","تاريخ الاستلام من المعمل":"Receive date from lab","المدفوع للمعمل (جنيه)":"Paid to lab (EGP)","حالة الشغل":"Work status","ملاحظات":"Notes","اختر ما تم عمله على هذا السن (يمكن أكثر من اختيار)":"Choose what was done on this tooth (multiple allowed)","تم":"Done","مسح العلامة":"Clear mark","تُرسل إلينا عبر واتساب فقط.":"Sent to us via WhatsApp only.","اقتراح":"Suggestion","شكوى":"Complaint","إرسال عبر واتساب":"Send via WhatsApp","اكتب رسالتك هنا... (بدون أي بيانات مرضى)":"Write your message here... (no patient data)","اكتب اسم المريض":"Enter the patient name","تخطي":"Skip","السابق":"Previous","التالي":"Next","ابدأ الاستخدام":"Get started"};
 const _PF=[["الزيارة ","Visit "],["تفاصيل الـ Fixed — سن ","Fixed details — tooth "],["عدد الجلسات: ","Sessions: "],["عدد الصور: ","Photos: "],["الأسنان: ","Teeth: "],["المواعيد القادمة (","Upcoming appointments ("],["المطلوب: ","Requested: "],["جلسة جديدة — ","New session — "],["حجز موعد — ","Book appointment — "]];
 const _T=k=>{if(_EN[k])return _EN[k];const p=_PF.find(p=>k.startsWith(p[0]));return p?p[1]+k.slice(p[0].length):null};
 const _og=new WeakMap(),_AT=[["placeholder","oph"],["aria-label","oal"]];let _td=false;
@@ -939,8 +973,8 @@ $("rtsend").onclick=()=>{if(!_rv){alert("اختار عدد النجوم الأو
   const c=$("rtt").value.trim(),who=$("rtn").value.trim()||"لم يذكر اسمه",msg="⭐ تقييم تطبيق حالاتي\nالدكتور: "+who+"\nقيّم التطبيق بـ "+_rv+" من 5 نجوم ("+"⭐".repeat(_rv)+" - "+_RL[_rv]+")\n"+(c?"التعليق: "+c:"بدون تعليق");
   _ls("rated","1");const a=document.createElement("a");a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);a.target="_blank";a.rel="noopener";a.click();$("rtm").classList.remove("on")};
 // ===== اليوم بجانب التاريخ =====
-function _wd(){[["d","dwd"],["lbdd","lbdw"],["lbrd","lbrw"]].forEach(([i,o])=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec($(i).value||"");$(o).textContent=m?_wdOf(m[1],m[2],m[3]):""})}
-["d","lbdd","lbrd"].forEach(i=>{$(i).addEventListener("input",_wd);$(i).addEventListener("change",_wd)});
+function _wd(){[["d","dwd"],["lbdd","lbdw"],["lbrd","lbrw"],["exd","exw"]].forEach(([i,o])=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec($(i).value||"");$(o).textContent=m?_wdOf(m[1],m[2],m[3]):""})}
+["d","lbdd","lbrd","exd"].forEach(i=>{$(i).addEventListener("input",_wd);$(i).addEventListener("change",_wd)});
 {const _sh=show;show=function(v){_sh(v);_wd()};const _la=lbAll;lbAll=function(){_la();_wd()}}
 // ===== نافذة "الحالات": الأقسام اللي اشتغلت عليها في كل حالة =====
 function toothPart(x,n,sp){if(sp=="Endo"&&(x.endo||{})[n]){const r=(endoLine0({endo:{[n]:x.endo[n]}})[0]||"").replace(/^[^:]*:\s*/,"").replace(/^Endo(\s—\s)?/,"");return "Endo"+(r?` (${r})`:"")}if(sp=="Fixed"&&(x.fixed||{})[n])return `Fixed (${x.fixed[n]})`;return sp}
@@ -954,6 +988,62 @@ function _renderCS(){const M=new Map();cases.forEach(c=>{const k=_nk(c);if(!M.ha
     return `<details class="cs"><summary><span><b>${esc(c.t)}</b><span class="mu" style="display:block">${sp.join(" · ")}</span></span></summary>${sp.map(x=>`<details class="sp"><summary><span>${x}</span></summary>${_spBlk(V,x)}</details>`).join("")}<div style="padding:8px 14px 12px"><button data-o="${c.id}" style="width:100%">فتح الحالة كاملة</button></div></details>`}).join(""):`<div class="mu" style="text-align:center;margin-top:40px">لا توجد حالات بعد</div>`}
 $("csc").onclick=e=>{const id=e.target.dataset.o;if(!id)return;const c=cases.find(z=>z.id==id);if(c)openView(c)};
 $("dcs").onclick=_go(async()=>{await render();_renderCS();show("csl")});
+// ===== المدفوعات / نسب العيادة / مصاريف العيادة =====
+const money=n=>(Math.round((+n||0)*100)/100).toLocaleString("en-US"),planPaid=p=>(p.pays||[]).reduce((a,x)=>a+(+x.amt||0),0),planRem=p=>Math.max(0,(+p.total||0)-(+p.disc||0)-planPaid(p));
+const _pst={mode:"none",pi:-1};
+const _pPlan=()=>{if(_pst.mode!="session")return null;const c=cases.find(z=>z.id==addTo);return _pst.pi>=0&&c&&c.plans?c.plans[_pst.pi]||null:null};
+const _pAllowed=()=>{const pl=_pPlan();return pl?planRem(pl):Math.max(0,(+$("ptot").value||0)-(+$("pdis").value||0))};
+function _payUI(){const sec=$("paysec");if(_pst.mode=="none"){sec.classList.add("hide");return}sec.classList.remove("hide");
+  const c=_pst.mode=="session"?cases.find(z=>z.id==addTo):null,plans=(c&&c.plans)||[],pl=_pPlan();
+  $("pexr").classList.toggle("hide",_pst.mode!="new");$("pnewbox").classList.toggle("hide",!!pl);$("poldbox").classList.toggle("hide",!pl);$("pbtn").classList.toggle("hide",!pl);
+  $("ppl").innerHTML=plans.length?plans.map((p,i)=>`<button type="button" class="chip ${i==_pst.pi?"on":""}" data-i="${i}">${esc((p.sp||[]).join("+")||"إجراء")} · ${money(p.total)}</button>`).join("")+`<button type="button" class="chip ${_pst.pi<0?"on":""}" data-i="-1">إجراء جديد</button>`:"";
+  if(pl){$("pinfo").textContent="الإجمالي: "+money(pl.total)+" · الخصم: "+money(pl.disc||0);$("plog").innerHTML=(pl.pays||[]).map(x=>`<div class="sr"><span>${fd(x.date)}</span><b>${money(x.amt)}</b></div>`).join("")||`<div class="mu">مفيش دفعات لسه</div>`;$("ppdl").textContent="دفع كام في الجلسة دي"}else $("ppdl").textContent="المدفوع";
+  const base=_pAllowed(),full=!!pl&&base<=0;$("pinp").classList.toggle("hide",full);$("pfull").classList.toggle("hide",!full);$("prem").textContent=money(Math.max(0,base-(+$("ppd").value||0)))}
+function _payInit(m){_pst.mode=m;["pex","ptot","pdis","ppd"].forEach(i=>$(i).value="");$("perr").textContent="";const c=m=="session"?cases.find(z=>z.id==addTo):null;_pst.pi=c&&c.plans?c.plans.length-1:-1;_payUI()}
+function _payCheck(){if(_pst.mode=="none")return"";const pl=_pPlan(),paid=+$("ppd").value||0,tot=+$("ptot").value||0,dis=+$("pdis").value||0;if(paid<0)return"المبلغ غير صحيح";
+  if(!pl){if(dis>tot)return"الخصم أكبر من الإجمالي";if(paid>0&&tot<=0)return"اكتب الإجمالي الأول"}if(paid>_pAllowed())return"المبلغ أكبر من المتبقي";return""}
+function _payNew(){const o={};if(_pst.mode!="new")return o;const ex=+$("pex").value||0,tot=+$("ptot").value||0,dis=+$("pdis").value||0,pd=+$("ppd").value||0,d=$("d").value||today();
+  if(ex>0)o.exam={amt:ex,date:d};if(tot>0)o.plans=[{id:Date.now(),sp:sel.slice(),total:tot,disc:dis,pays:pd>0?[{id:Date.now()+1,date:d,amt:pd}]:[]}];return o}
+function _paySession(c){if(_pst.mode!="session")return;const pl=_pPlan(),paid=+$("ppd").value||0,d=$("d").value||today();c.plans=c.plans||[];
+  if(pl){if(paid>0)pl.pays.push({id:Date.now(),date:d,amt:paid})}else{const tot=+$("ptot").value||0,dis=+$("pdis").value||0;if(tot>0)c.plans.push({id:Date.now(),sp:sel.slice(),total:tot,disc:dis,pays:paid>0?[{id:Date.now()+1,date:d,amt:paid}]:[]})}}
+["ptot","pdis","ppd"].forEach(id=>$(id).addEventListener("input",()=>{let m="";const pl=_pPlan();
+  if(id=="pdis"&&!pl){const t=+$("ptot").value||0;if((+$("pdis").value||0)>t){$("pdis").value=t||"";m="الخصم أكبر من الإجمالي"}}
+  const a=_pAllowed();if((+$("ppd").value||0)>a){$("ppd").value=a||"";m=(!pl&&!(+$("ptot").value>0))?"اكتب الإجمالي الأول":"المبلغ أكبر من المتبقي"}
+  $("perr").textContent=m;_payUI()}));
+$("ppl").onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;_pst.pi=+i;$("ppd").value="";$("perr").textContent="";_payUI()};
+$("pbtn").onclick=async()=>{const pl=_pPlan(),c=cases.find(z=>z.id==addTo);if(!pl||!c)return;const a=+$("ppd").value||0,er=_payCheck();if(er){alert(er);return}if(a<=0){alert("اكتب المبلغ");return}
+  pl.pays.push({id:Date.now(),date:$("d").value||today(),amt:a});await put(c);$("ppd").value="";_payUI();_toast(LG=="en"?"Paid":"تم الدفع")};
+function payHTML(c){const L=[];if(c.exam&&c.exam.amt)L.push(`<div class="sr"><span>${fd(c.exam.date)} — دفع كشف</span><b>${money(c.exam.amt)} جنيه</b></div>`);
+  (c.plans||[]).forEach(p=>{const lb=esc((p.sp||[]).join(" + ")||"إجراء");(p.pays||[]).forEach(x=>L.push(`<div class="sr"><span>${fd(x.date)} — دفع ${lb}</span><b>${money(x.amt)} جنيه</b></div>`));
+    L.push(`<div class="mu" style="margin:2px 0 8px">${lb}: إجمالي ${money(p.total)}${p.disc?` · خصم ${money(p.disc)}`:""} · ${planRem(p)>0?"متبقي "+money(planRem(p)):"تم السداد بالكامل"}</div>`)});
+  return L.length?`<div class="ses"><b>المدفوعات</b>${L.join("")}</div>`:""}
+function _cfgUI(){if(document.activeElement!==$("cfe"))$("cfe").value=cfg.exam;if(document.activeElement!==$("cfp"))$("cfp").value=cfg.proc;$("cfeh").textContent="نصيبي: "+(100-cfg.exam)+"%";$("cfph").textContent="نصيبي: "+(100-cfg.proc)+"%"}
+["cfe","cfp"].forEach(id=>$(id).addEventListener("change",async()=>{let v=+$(id).value;if(!(v>=0))v=0;if(v>100)v=100;cfg={...cfg,[id=="cfe"?"exam":"proc"]:v};await put(cfg);_cfgUI();if(!$("fin").classList.contains("hide"))finRender()}));
+const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];let _ft="exp";
+const _fE=()=>expenses.filter(e=>e.date).map(e=>({d:e.date,v:+e.amt||0,e})),_fI=()=>incomes.filter(e=>e.date).map(e=>({d:e.date,v:+e.amt||0,e}));
+const _fd=(a,b)=>b.d.localeCompare(a.d)||(b.e.id-a.e.id),_cur=()=>"<span>جنيه</span>";let _fId=null;
+function _net(){const D={};_fE().forEach(x=>(D[x.d]=D[x.d]||{i:0,e:0}).e+=x.v);_fI().forEach(x=>(D[x.d]=D[x.d]||{i:0,e:0}).i+=x.v);
+  const Y={};Object.keys(D).forEach(d=>{const y=d.slice(0,4),m=d.slice(5,7);((Y[y]=Y[y]||{})[m]=Y[y][m]||[]).push({d,i:D[d].i,e:D[d].e})});
+  const fig=(i,e)=>`<span class="mu" style="display:block"><span>صادرات</span> <bdi>${money(e)}</bdi> · <span>واردات</span> <bdi>${money(i)}</bdi></span>`,pf=v=>`<b class="${v<0?"neg":"pos"}"><span class="mu">ربح</span> <bdi dir="ltr">${money(v)}</bdi></b>`;
+  return Object.keys(Y).sort().reverse().map(y=>`<details class="cs"><summary><span><b>${y}</b></span></summary>`+Object.keys(Y[y]).sort().reverse().map(m=>{const a=Y[y][m],i=a.reduce((s,x)=>s+x.i,0),e=a.reduce((s,x)=>s+x.e,0);
+    return `<details class="sp"><summary><span>${MON[+m-1]}${fig(i,e)}</span>${pf(i-e)}</summary>`+a.sort((p,q)=>q.d.localeCompare(p.d)).map(x=>`<div class="csn sr"><span>${fd(x.d)}${fig(x.i,x.e)}</span>${pf(x.i-x.e)}</div>`).join("")+`</details>`}).join("")+`</details>`).join("")}
+function finRender(){$("ftt").textContent={exp:"الصادرات",inc:"الواردات",net:"صافي الربح"}[_ft];$("fadd").classList.toggle("hide",_ft=="net");
+  const no=t=>`<div class="mu" style="text-align:center;margin-top:30px">${t}</div>`;let h="";
+  if(_ft=="exp"){const a=_fE().sort(_fd);h=a.length?`<div class="card">`+a.map(x=>`<div class="sr"${x.e.lab?"":` data-e="${x.e.id}" style="cursor:pointer"`}><span>${fd(x.d)} · ${esc(x.e.item||"")}</span><b><bdi>${money(x.v)}</bdi> ${_cur()}</b></div>`).join("")+`</div>`:no("مفيش صادرات لسه")}
+  else if(_ft=="inc"){const a=_fI().sort(_fd);h=a.length?`<div class="card">`+a.map(x=>`<div class="sr" data-e="${x.e.id}" style="cursor:pointer"><span>${fd(x.d)}</span><b><bdi>${money(x.v)}</bdi> ${_cur()}</b></div>`).join("")+`</div>`:no("مفيش واردات لسه")}
+  else h=_net()||no("مفيش بيانات لسه");$("fnc").innerHTML=h}
+function _fw(){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec($("fnd").value||"");$("fndw").textContent=m?_wdOf(m[1],m[2],m[3]):""}
+$("fnd").addEventListener("input",_fw);$("fnd").addEventListener("change",_fw);
+function _fOpen(rec){const out=_ft=="exp";_fId=rec?rec.id:null;$("fnt").textContent=rec?(out?"تعديل صادر":"تعديل وارد"):(out?"إضافة صادر":"إضافة وارد");$("fnw1").classList.toggle("hide",!out);$("fnal").textContent=out?"دفعت كام":"قبضت كام";
+  $("fni").value=rec?rec.item||"":"";$("fnd").value=rec?rec.date||today():today();$("fna").value=rec?rec.amt:"";$("fnr").classList.toggle("hide",!rec);_fw();$("fnm").classList.add("on")}
+$("fadd").onclick=()=>_fOpen(null);$("fnx").onclick=()=>$("fnm").classList.remove("on");
+$("fnc").onclick=e=>{const r=e.target.closest("[data-e]");if(!r||_ft=="net")return;const rec=(_ft=="exp"?expenses:incomes).find(z=>z.id==r.dataset.e);if(rec)_fOpen(rec)};
+$("fns").onclick=async()=>{const out=_ft=="exp",it=$("fni").value.trim(),a=+$("fna").value,d=$("fnd").value||today();if(out&&!it){alert("اكتب جبت إيه");return}if(!(a>0)){alert("اكتب المبلغ");return}
+  const old=_fId?(out?expenses:incomes).find(z=>z.id==_fId):null;await put({...(old||{}),id:_fId||Date.now(),kind:out?"exp":"inc",date:d,amt:a,...(out?{item:it}:{})});$("fnm").classList.remove("on");await render();finRender()};
+$("fnr").onclick=async()=>{if(!_fId||!confirm("حذف السطر ده؟"))return;await rm(_fId);$("fnm").classList.remove("on");await render();finRender()};
+$("dfin").onclick=()=>$("dfl").classList.toggle("hide");
+$("dfl").onclick=e=>{const t=e.target.dataset.f;if(!t||!leaveOk())return;_dc();_ft=t;render().then(()=>{finRender();show("fin")})};
+{const _r0=render;render=async function(){const r=await _r0.apply(this,arguments);_cfgUI();if(!$("fin").classList.contains("hide"))finRender();return r}}
 open().then(render).then(maybeTour).then(()=>{gUI();gInit()}).then(()=>{setTimeout(_silent,300);setTimeout(_rate,1500)});
 if("serviceWorker" in navigator){const _had=!!navigator.serviceWorker.controller;let _rl=false;
   const _reload=()=>{if(_rl)return;_rl=true;location.reload()};
